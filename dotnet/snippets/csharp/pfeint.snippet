@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>Parallel ForEach Index</Title>
+      <Shortcut>pfeint</Shortcut>
+      <Description>Parallel for-each with index</Description>
+      <Author>Werner van Niekerk</Author>
+      <SnippetTypes>
+        <SnippetType>Expansion</SnippetType>
+      </SnippetTypes>
+    </Header>
+    <Snippet>
+      <Declarations>
+        <Literal>
+          <ID>maxparalellism</ID>
+          <ToolTip>Max degree of parallelism</ToolTip>
+          <Default>50</Default>
+        </Literal>
+        <Literal>
+          <ID>collection</ID>
+          <ToolTip>The collection being interated in parallel</ToolTip>
+          <Default>collection</Default>
+        </Literal>
+        <Literal>
+          <ID>item</ID>
+          <ToolTip>The item of the collection</ToolTip>
+          <Default>item</Default>
+        </Literal>
+      </Declarations>
+      <Code Language="csharp"><![CDATA[int processedCount = 0;
+        await Parallel.ForAsync(0, $collection$.Count, new ParallelOptions { MaxDegreeOfParallelism = $maxparalellism$, CancellationToken = cancellationToken },
+            async (i, cancellationToken) =>
+        {
+            try
+            {
+                // Perform some task...
+                bool success = true; // Do something with i here
+                if (success)
+                {
+                    int count = Interlocked.Increment(ref processedCount);
+                    if (count % 100 == 0)
+                    {
+                        Console.WriteLine($$"Processed {count} of {$collection$.Count} files...");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($$"Error processing group {i}: {ex.Message}");
+            }
+        }); ]]>
+      </Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>
