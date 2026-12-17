@@ -3,3 +3,22 @@ git config --global alias.co checkout
 git config --global alias.fe '!git fetch -p --tags'
 git config --global alias.up '!git fe && git pull'
 git config --global alias.po '!git pull origin "$1"'
+
+*****************************************************
+alias.fcp !git fetch -p --tags && git checkout "$1" && git pull origin "$1"
+alias.fe !git fetch -p --tags
+alias.up !git fe && git pull
+alias.po !git pull origin "$1"
+alias.ll !git branch
+alias.lr !git branch -r
+alias.ld branch -d
+alias.fc !git fetch -p --tags && git checkout "$1"
+alias.aliases config --get-regexp '^alias\.'
+alias.co !git checkout "$1"
+alias.commits !git log --pretty=format:"%C(auto)%h%d - %Cblue<%an>%Creset, %ar : %s"
+alias.info !git config --get remote.origin.url && git remote show origin
+alias.get-branch !git rev-parse --abbrev-ref HEAD
+alias.publish !git push -u origin $(git get-branch)
+alias.scp !f() {                git add . && git commit -m "$1" && $(git publish);        }; f
+alias.feat !git fcp master && git checkout -b feature/$1 && git push -u origin feature/$1
+alias.nb !git fcp master && git checkout -b "$1" && git push -u origin "$1"
